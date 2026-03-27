@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini ML</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #222;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.player, .enemy {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+}
+
+.player {
+  background: blue;
+}
+
+.enemy {
+  background: red;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div id="player" class="player"></div>
+  <div id="enemy" class="enemy"></div>
+</div>
+
+<script>
+const player = document.getElementById("player");
+const enemy = document.getElementById("enemy");
+
+let x = 100, y = 100;
+let ex = 300, ey = 200;
+
+player.style.left = x + "px";
+player.style.top = y + "px";
+
+enemy.style.left = ex + "px";
+enemy.style.top = ey + "px";
+
+// gerak pakai keyboard
+document.addEventListener("keydown", (e) => {
+  if (e.key === "w") y -= 10;
+  if (e.key === "s") y += 10;
+  if (e.key === "a") x -= 10;
+  if (e.key === "d") x += 10;
+
+  player.style.left = x + "px";
+  player.style.top = y + "px";
+
+  checkHit();
+});
+
+// attack (spasi)
+document.addEventListener("keydown", (e) => {
+  if (e.key === " ") {
+    attack();
+  }
+});
+
+function attack() {
+  let distance = Math.hypot(x - ex, y - ey);
+
+  if (distance < 80) {
+    alert("Enemy kena hit!");
+    // reset musuh
+    ex = Math.random() * window.innerWidth;
+    ey = Math.random() * window.innerHeight;
+
+    enemy.style.left = ex + "px";
+    enemy.style.top = ey + "px";
+  }
+}
+
+function checkHit() {
+  let distance = Math.hypot(x - ex, y - ey);
+  if (distance < 40) {
+    alert("Kena musuh! Game Over");
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
